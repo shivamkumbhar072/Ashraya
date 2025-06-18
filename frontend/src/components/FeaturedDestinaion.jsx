@@ -1,0 +1,24 @@
+import React from 'react'
+import HotelCard from './HotelCard'
+import { roomsDummyData } from '../../public/images/assets'
+import Title from './Title'
+import { useNavigate } from 'react-router-dom'
+
+const FeaturedDestinaion = () => {
+  const navigate = useNavigate();
+  return (
+    <div className='flex flex-col items-center  gap-6 px-6 py-20 md-px-16 lg-px-24 bg-slate-50 '>
+      <Title title="Featured Destination" subTitle="Discover our handpicked selection of exceptional properties around the world, offering unparalleled luxury and unforgettable experiences." />
+        <div className='flex flex-wrap items-center justify-center gap-6 mb-20'>
+            
+            {roomsDummyData.slice(0, 4).map((room, index) => (
+                <HotelCard room={room} index={index} key={room._id} />
+            ))}
+        </div>
+
+      <button onClick={( )=>{ navigate('/rooms');scrollTo(0,0)}} className='my-16 mx-4 py-2 text-sm font-medium border border-gray-300 rounded bg-white hover:bg-gray-50 transition-all cursor-pointer p-3'>View All Destinations</button>
+    </div>
+  )
+}
+
+export default FeaturedDestinaion
