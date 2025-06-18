@@ -14,7 +14,7 @@ app.use(cors());
 app.use(express.json());
 app.use(clerkMiddleware());
 
-app.post("/api/clerk", clerkWebHook);
+app.get("/api/clerk", clerkWebHook);
 
 
 
